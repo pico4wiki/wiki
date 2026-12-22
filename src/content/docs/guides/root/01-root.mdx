@@ -6,6 +6,7 @@ description: Step-by-step guide on rooting your headset, allowing for extended f
 {/* TODO: Screenshots! Proper edge-case troubleshooting! */}
 
 import { Aside, TabItem, Tabs, LinkCard, Steps } from "@astrojs/starlight/components";
+import { UnlockCodeGen } from "../../../../components/UnlockCodeGen"
 
 <Aside type="caution">
 These instructions only cover `phoenix` headsets (PICO 4, PICO 4 Pro and PICO 4 Enterprise). They will not work on `sparrow` headsets (PICO 4 Ultra or Ultra Enterprise)!
@@ -40,26 +41,9 @@ Rooting your headset and unlocking the bootloader **requires** your headset to b
 		<Steps>
 		1. Back up the ABL partition on your PICO via EDL.
 		2. Flash the PICO 3 ABL to your headset using EDL mode and the leaked PICO engineering firehose.
-		3. Calculate your headset's unlock key for use in the PICO 3 ABL using the below Python script:
-		</Steps>
-		```python
-		def generate_unlock(serial: int):
-		key = "0XD9J6FB3ATQIHNM46XYZZZOPQRSTUVWXYZ"
-
-		val = serial & 0xF7F3F37F
-
-		if val == 0:
-			encoded_serial = key[0]
-		else:
-			encoded_chars = []
-			while val > 0:
-				encoded_chars.append(key[val & 0xF])
-				val >>= 4
-			encoded_serial = "".join(reversed(encoded_chars))
-
-		return f"fastboot oem pico{encoded_serial} unlock"
-		```
-		<Steps>
+		3. Calculate your headset's unlock key for use in the PICO 3 ABL using the widget:
+			<noscript>Sorry, this feature requires JavaScript enabled.</noscript>
+			<UnlockCodeGen client:only />
 		4. `fastboot oem picoXXXXXXXX unlock`, replacing `XXXXXXXX` with your unlock key.
 		5. `fastboot flashing unlock_critical`
 		6. `fastboot flashing unlock`
